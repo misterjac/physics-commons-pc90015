@@ -1,0 +1,4 @@
+Exact Fourier autocorrelations checked: 372
+All 24 test circuits: proposal, coset acceptance and block convolution verified
+Finite-bit samplers exercised in both modes
+Repeated-cycle moment discrepancies checked for 5 lengths and 69 multiplicities

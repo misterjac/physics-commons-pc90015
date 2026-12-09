@@ -1,0 +1,5 @@
+All 128 simple three-bit mask sets: 92 exact classes, 36 unit-error witnesses
+Petersen circuit: 1024 parity errors, largest 0.0000034208, graph bound 0.0000882437
+Rational rotations: 24 comparisons up to denominator 2^256
+Coherent draw routine: all eight empirical moments within 0.10 over 1200 fixed-seed draws
+65536 disjoint 8-cycles: maximum moment error 1/16, certified TV distance >= 31/32
