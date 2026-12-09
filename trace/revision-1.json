@@ -1,0 +1,19 @@
+{
+  "scope": "Public numerical replays after the literature revision. Original development trace is in tools.json.",
+  "replay": [
+    {
+      "start_utc": "2026-12-09T20:31:29.336865+00:00",
+      "tool": "local shell",
+      "command": "python3 -I -B check.py",
+      "exit_code": 0,
+      "stdout": "Exact Fourier autocorrelations checked: 372\nAll 24 test circuits: proposal, coset acceptance and block convolution verified\nAll 24 test circuits: every prefix agrees with the pairwise gate-by-gate update\nFinite-bit samplers exercised in both modes\nRepeated-cycle moment discrepancies checked for 5 lengths and 69 multiplicities\n"
+    },
+    {
+      "start_utc": "2026-12-09T20:31:29.697971+00:00",
+      "tool": "local shell",
+      "command": "python3 -B statevector.py",
+      "exit_code": 0,
+      "stdout": "All 128 simple three-bit mask sets: 92 exact classes, 36 unit-error witnesses\nPetersen circuit: 1024 parity errors, largest 0.0000034208, graph bound 0.0000882437\nRational rotations: 24 comparisons up to denominator 2^256\nCoherent draw routine: all eight empirical moments within 0.10 over 1200 fixed-seed draws\n65536 disjoint 8-cycles: maximum moment error 1/16, certified TV distance >= 31/32\n"
+    }
+  ]
+}

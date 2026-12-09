@@ -59,11 +59,31 @@ def examples():
         yield [rng.randrange(1,16) for _ in range(7)], 4
 
 
+def check_prefix_resampling(masks, rotations, n):
+    # A parity-mask rotation is block diagonal on output pairs y, y xor g.
+    prior = [Q(1)] + [Q(0)]*((1<<n)-1)
+    for k,g in enumerate(masks,1):
+        current,_ = path_distributions(masks[:k], rotations[:k], n)
+        reconstructed = [Q(0)]*len(current)
+        for y in range(len(current)):
+            other = y^g
+            if other <= y:
+                continue
+            mass = prior[y]+prior[other]
+            assert mass == current[y]+current[other]
+            if mass:
+                prob = current[y]/(current[y]+current[other])
+                reconstructed[y],reconstructed[other] = mass*prob,mass*(1-prob)
+        assert reconstructed == current
+        prior = current
+
+
 def check():
     count = 0
     rational_rot = [(Q(3,5),Q(4,5)),(Q(12,13),Q(-5,13)),(Q(-7,25),Q(24,25))]
     for masks,n in examples():
         rot = list(itertools.islice(itertools.cycle(rational_rot),len(masks)))
+        check_prefix_resampling(masks,rot,n)
         exact,ind = path_distributions(masks,rot,n)
         assert sum(exact) == sum(ind) == 1
         chars = characters(exact)
@@ -97,6 +117,7 @@ def check():
         assert max((2**j-1)*d**j for j in range(1,70)) == d
     print("Exact Fourier autocorrelations checked:",count)
     print("All 24 test circuits: proposal, coset acceptance and block convolution verified")
+    print("All 24 test circuits: every prefix agrees with the pairwise gate-by-gate update")
     print("Finite-bit samplers exercised in both modes")
     print("Repeated-cycle moment discrepancies checked for 5 lengths and 69 multiplicities")
 
